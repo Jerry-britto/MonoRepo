@@ -157,3 +157,23 @@ Learn more about the power of Turborepo:
 - [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
 - [Configuration Options](https://turborepo.dev/docs/reference/configuration)
 - [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+
+## My learnings — what this monorepo is and how Turborepo is used
+
+- What a monorepo is: a single repository that holds multiple related projects (apps, packages, shared configs). It makes sharing code, types, and components easy and keeps everything versioned together.
+- Why I used Turborepo: it provides fast task running, local and remote caching, and simple filters to run scripts only for affected packages — speeding up local development and CI.
+- How this repo is organized: apps (web, docs) and packages (@repo/*) live at the repo root under apps/ or packages/ (see package.json workspaces). Shared TypeScript, ESLint, and UI components are in packages so both apps reuse them.
+- Common workflows I use here:
+	- Install: run your package manager (npm/pnpm/yarn) at the repo root to install all workspaces.
+	- Develop all: turbo dev (or npx turbo dev / pnpm exec turbo dev)
+	- Develop one app: turbo dev --filter=web
+	- Build all: turbo build (or npx turbo build / pnpm exec turbo build)
+	- Build one: turbo build --filter=docs
+	- Enable remote cache: turbo login && turbo link (requires Vercel account)
+- Tips I learned:
+	- Use filters to limit task scope and save time (--filter=...)
+	- Keep shared configs and types in packages to avoid duplication and drift
+	- Enable remote caching for CI to reuse builds across machines
+	- Run type checks at the monorepo level to catch cross-package issues
+
+Keep this file updated with major structural changes so you (future me) remember why things are organized this way.
